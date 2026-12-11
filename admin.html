@@ -412,6 +412,7 @@
     <!-- 대분류 탭 바 -->
     <div class="main-tabs-container" id="main-tabs-container">
         <button class="main-tab-btn active" id="main-tab-pending" onclick="switchMainTab('pending')">📋 승인 대기 회원 및 예약 현황</button>
+        <button class="main-tab-btn" id="main-tab-metamorph" onclick="switchMainTab('metamorph')">🦋 메타모프 프로젝트 신청 현황</button>
         <button class="main-tab-btn" id="main-tab-reframing" onclick="switchMainTab('reframing')">✨ 리프레이밍 프로젝트 신청 현황</button>
         <button class="main-tab-btn" id="main-tab-approved" onclick="switchMainTab('approved')">👥 등록 완료 회원 관리</button>
     </div>
@@ -435,6 +436,19 @@
             
             <div id="booking-list">예약 데이터를 불러오는 중...</div>
         </div>
+    </div>
+
+    <!-- 메타모프 프로젝트 신청 현황 섹션 -->
+    <div id="metamorph-section" style="display: none;">
+        <h2>🦋 메타모프 프로젝트 참여 신청 및 동의서 접수 목록</h2>
+
+        <!-- 검색 필터 바 -->
+        <div class="search-filter-bar">
+            <input type="text" id="metamorph-search-input" placeholder="신청자 이름 또는 연락처 검색..." oninput="filterMetamorphByName()" style="margin-bottom: 0; flex: 1; padding: 10px; border-radius: 6px;">
+            <button onclick="clearMetamorphSearch()" style="background: #64748b; color: white; border-radius: 6px; padding: 10px 18px; font-weight: bold; margin-right: 0;">초기화</button>
+        </div>
+
+        <div id="metamorph-list">신청 데이터를 불러오는 중...</div>
     </div>
 
     <!-- 리프레이밍 프로젝트 신청 현황 섹션 -->
@@ -486,6 +500,7 @@
         let currentTab = '전체';
         let bookingSearchQuery = '';
         let reframingSearchQuery = '';
+        let metamorphSearchQuery = '';
         let pendingUsers = {};
         let bookings = {};
         let approvedUsers = {};
@@ -497,6 +512,7 @@
         const bookingListDiv      = document.getElementById('booking-list');
         const approvedUserListDiv = document.getElementById('approved-user-list');
         const reframingListDiv    = document.getElementById('reframing-list');
+        const metamorphListDiv    = document.getElementById('metamorph-list');
 
         // ── 로그인 / 로그아웃 ──
         function doLogin() {
@@ -560,6 +576,7 @@
                 bookings = snapshot.val() || {};
                 if (currentMainTab === 'pending') renderBookings();
                 if (currentMainTab === 'reframing') renderReframingApplications();
+                if (currentMainTab === 'metamorph') renderMetamorphApplications();
             });
             database.ref('approved_users').on('value', snapshot => {
                 approvedUsers = snapshot.val() || {};
@@ -594,39 +611,37 @@
             const btnPending   = document.getElementById('main-tab-pending');
             const btnApproved  = document.getElementById('main-tab-approved');
             const btnReframing = document.getElementById('main-tab-reframing');
+            const btnMetamorph = document.getElementById('main-tab-metamorph');
             const pendingSection   = document.getElementById('pending-section');
             const approvedSection  = document.getElementById('approved-section');
             const reframingSection = document.getElementById('reframing-section');
+            const metamorphSection = document.getElementById('metamorph-section');
             const tabsContainer    = document.getElementById('tabs-container');
+
+            [btnPending, btnApproved, btnReframing, btnMetamorph].forEach(b => b && b.classList.remove('active'));
+            [pendingSection, approvedSection, reframingSection, metamorphSection].forEach(s => { if (s) s.style.display = 'none'; });
 
             if (tab === 'pending') {
                 btnPending.classList.add('active');
-                btnApproved.classList.remove('active');
-                if (btnReframing) btnReframing.classList.remove('active');
-                pendingSection.style.display   = 'block';
-                approvedSection.style.display  = 'none';
-                if (reframingSection) reframingSection.style.display = 'none';
+                pendingSection.style.display = 'block';
                 if (tabsContainer) tabsContainer.style.display = 'flex';
                 renderPendingUsers();
                 renderBookings();
             } else if (tab === 'approved') {
-                btnPending.classList.remove('active');
                 btnApproved.classList.add('active');
-                if (btnReframing) btnReframing.classList.remove('active');
-                pendingSection.style.display   = 'none';
-                approvedSection.style.display  = 'block';
-                if (reframingSection) reframingSection.style.display = 'none';
+                approvedSection.style.display = 'block';
                 if (tabsContainer) tabsContainer.style.display = 'flex';
                 renderApprovedUsers();
             } else if (tab === 'reframing') {
-                btnPending.classList.remove('active');
-                btnApproved.classList.remove('active');
                 if (btnReframing) btnReframing.classList.add('active');
-                pendingSection.style.display   = 'none';
-                approvedSection.style.display  = 'none';
                 if (reframingSection) reframingSection.style.display = 'block';
                 if (tabsContainer) tabsContainer.style.display = 'none';
                 renderReframingApplications();
+            } else if (tab === 'metamorph') {
+                if (btnMetamorph) btnMetamorph.classList.add('active');
+                if (metamorphSection) metamorphSection.style.display = 'block';
+                if (tabsContainer) tabsContainer.style.display = 'none';
+                renderMetamorphApplications();
             }
         };
 
@@ -762,6 +777,7 @@
             for (let id of keys) {
                 const booking = bookings[id];
                 if (booking.isReframing || booking.consType === '리프레이밍 프로젝트') continue;
+                if (booking.isMetamorph || booking.consType === '메타모프 프로젝트') continue;
                 const bookingName = (booking.userName || '').toLowerCase();
                 if (bookingSearchQuery && !bookingName.includes(bookingSearchQuery)) continue;
                 const expertCode = booking.expertCode;
@@ -933,6 +949,82 @@
 
         window.deleteReframingApplication = function(id) {
             if (confirm('정말로 이 리프레이밍 프로젝트 신청서를 삭제하시겠습니까?')) {
+                database.ref('bookings/' + id).remove()
+                    .then(() => alert('신청서가 삭제되었습니다.'))
+                    .catch(err => alert('삭제 오류: ' + err));
+            }
+        };
+
+        // ── 메타모프 프로젝트 신청 렌더링 ──
+        function renderMetamorphApplications() {
+            if (!metamorphListDiv) return;
+            metamorphListDiv.innerHTML = '';
+            const keys = Object.keys(bookings).reverse();
+            let count = 0;
+            for (let id of keys) {
+                const item = bookings[id];
+                if (!item.isMetamorph && item.consType !== '메타모프 프로젝트') continue;
+
+                const name  = (item.name || item.userName || '').toLowerCase();
+                const phone = (item.phone || item.userPhone || '').toLowerCase();
+
+                if (metamorphSearchQuery && !name.includes(metamorphSearchQuery) && !phone.includes(metamorphSearchQuery)) {
+                    continue;
+                }
+                count++;
+
+                const timeText = item.submittedAtFormatted || (item.submittedAt ? new Date(item.submittedAt).toLocaleString('ko-KR') : '시간 미기재');
+                const displayName = item.name || item.userName || '이름 없음';
+                const displayAge = item.age || item.userAge || '미입력';
+                const displayPhone = item.phone || item.userPhone || '미입력';
+                const ag = item.agreements || {};
+                const allAgreed = item.agree || (ag.rights && ag.program && ag.confidentiality && ag.privacy && ag.cancellation);
+
+                const card = document.createElement('div');
+                card.className = 'booking-card';
+                card.style.borderLeftColor = '#0F766E';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                        <h3 style="color:#0F766E; margin:0 0 12px 0;">🦋 [메타모프 신청] ${displayName} (${displayAge}${item.gender ? ' / ' + item.gender : ''})</h3>
+                        <span style="font-size:12px; background:#f0fdfa; color:#0f766e; padding:4px 8px; border-radius:4px; font-weight:bold; white-space:nowrap;">
+                            ${timeText}
+                        </span>
+                    </div>
+                    <div class="booking-detail">
+                        <p><strong>연락처:</strong> <a href="tel:${displayPhone}" style="color:#0f766e; font-weight:bold; text-decoration:underline;">${displayPhone}</a></p>
+                        <p><strong>소속기관:</strong> ${item.organization || '미입력'}</p>
+                        <p><strong>주소:</strong> ${item.address || '미입력'}</p>
+                        <p><strong>참여자 서명:</strong> ${item.signatureName || displayName}</p>
+                        <p><strong>동의서 (5항목):</strong> ${allAgreed ? '✅ 전체 동의함 (권리·프로그램·비밀보장·개인정보·변경/취소)' : '❌ 일부 미동의'}</p>
+                    </div>
+                    <button class="btn-reject btn-delete" onclick="deleteMetamorphApplication('${id}')">🗑️ 신청서 삭제</button>
+                `;
+                metamorphListDiv.appendChild(card);
+            }
+            if (count === 0) {
+                metamorphListDiv.innerHTML = `<p style="padding: 20px; background: white; border-radius: 8px; color: #64748b;">접수된 메타모프 프로젝트 신청서가 없거나 검색 결과가 없습니다. 😎</p>`;
+            }
+        }
+
+        window.filterMetamorphByName = function() {
+            const input = document.getElementById('metamorph-search-input');
+            if (input) {
+                metamorphSearchQuery = input.value.trim().toLowerCase();
+                renderMetamorphApplications();
+            }
+        };
+
+        window.clearMetamorphSearch = function() {
+            const input = document.getElementById('metamorph-search-input');
+            if (input) {
+                input.value = '';
+                metamorphSearchQuery = '';
+                renderMetamorphApplications();
+            }
+        };
+
+        window.deleteMetamorphApplication = function(id) {
+            if (confirm('정말로 이 메타모프 프로젝트 신청서를 삭제하시겠습니까?')) {
                 database.ref('bookings/' + id).remove()
                     .then(() => alert('신청서가 삭제되었습니다.'))
                     .catch(err => alert('삭제 오류: ' + err));

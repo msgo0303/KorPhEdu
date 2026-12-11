@@ -20,6 +20,10 @@
       {
         "text": "갤러리",
         "href": "gallery.html"
+      },
+      {
+        "text": "진행 프로젝트",
+        "href": "project.html"
       }
     ],
     "contactBtn": "문의하기"

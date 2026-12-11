@@ -5,10 +5,26 @@
     "logoAlt": "한국자기이해교육원 로고",
     "brand": "한국자기이해교육원",
     "menu": [
-      { "text": "기관소개", "href": "Menu_1.html" },
-      { "text": "비즈니스", "href": "Menu_2.html" },
-      { "text": "연구진", "href": "Menu_3.html" },
-      { "text": "갤러리", "href": "gallery.html" }
+      {
+        "text": "기관소개",
+        "href": "Menu_1.html"
+      },
+      {
+        "text": "비즈니스",
+        "href": "Menu_2.html"
+      },
+      {
+        "text": "연구진",
+        "href": "Menu_3.html"
+      },
+      {
+        "text": "갤러리",
+        "href": "gallery.html"
+      },
+      {
+        "text": "진행 프로젝트",
+        "href": "project.html"
+      }
     ],
     "contactBtn": "문의하기"
   },
