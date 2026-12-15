@@ -1,7 +1,7 @@
 {
   "//": "연결 페이지: Menu_2_3.html",
   "nav": {
-    "logoSrc": "images/logo.png",
+    "logoSrc": "images/logo.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "brand": "한국자기이해교육원",
     "menu": [
@@ -208,7 +208,7 @@
     ]
   },
   "footer": {
-    "logoSrc": "images/logo_w.png",
+    "logoSrc": "images/logo_w.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "brandName": "한국자기이해교육원",
     "representative": "김대표",

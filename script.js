@@ -677,7 +677,7 @@ function refreshNavSkin() {
             mobTriggerBtn.className = "modal-trigger text-slate-600 hover:text-navy text-base font-medium transition-colors py-1 text-left w-full cursor-pointer";
         }
 
-        if (navLogoBox) navLogoBox.src = 'images/logo.png';
+        if (navLogoBox) navLogoBox.src = 'images/logo.webp';
         if (mobileBtn) mobileBtn.style.color = '#475569';
         return;
     }
@@ -722,7 +722,7 @@ function refreshNavSkin() {
             }
         });
         
-        if (navLogoBox) navLogoBox.src = 'images/logo.png';
+        if (navLogoBox) navLogoBox.src = 'images/logo.webp';
 
     } else {
         if (isMenuOpen) {
@@ -747,7 +747,7 @@ function refreshNavSkin() {
             
             if (mobileBtn) mobileBtn.style.color = '#ffffff';
             if (navBrand) navBrand.className = "text-white font-semibold tracking-tight text-lg drop-shadow-md transition-colors";
-            if (navLogoBox) navLogoBox.src = 'images/logo_w.png';
+            if (navLogoBox) navLogoBox.src = 'images/logo_w.webp';
         } else {
             navbar.className = "fixed w-full z-40 top-0 transition-all duration-300 bg-transparent";
             if (mobileBtn) mobileBtn.style.color = '#ffffff';
@@ -764,7 +764,7 @@ function refreshNavSkin() {
                 }
             });
             
-            if (navLogoBox) navLogoBox.src = 'images/logo_w.png';
+            if (navLogoBox) navLogoBox.src = 'images/logo_w.webp';
         }
     }
 }
@@ -2332,7 +2332,7 @@ window.loadExpertProfile = function(code) {
                 name: "임창현 박사",
                 role: "상임 연구위원",
                 position: "상임 연구위원",
-                imageUrl: "images/menu3/menu_3_1.jpg",
+                imageUrl: "images/menu3/menu_3_1.webp",
                 experience: "서울대학교 교육심리학 박사\n前 한국청소년정책연구원 자문위원\n자기이해지도사 1급 마스터",
                 specialty: "다면적 기질 특성론 연구, 대기업 HR 리더십 그룹 코칭 설계",
                 introduce: "15년간 인간 기질 데이터 분석 알고리즘을 설계해 온 대한민국 교육 표준의 선두주자입니다."

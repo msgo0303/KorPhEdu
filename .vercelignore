@@ -1,0 +1,14 @@
+# 미사용 대용량 백업 및 임시 에셋 (Vercel 배포 및 트래픽 차단)
+images/old/
+pop/
+Gemini_Generated_Image_*.png
+images/announcement-01.png
+images/announcement-02.png
+images/announcement-03.png
+images/announcement-04.png
+images/menu3/menu_3_0_old.jpg
+project2.html
+
+# Cloudflare R2로 분리 완료된 대용량 PDF (Vercel 배포 제외)
+images/RPRE.pdf
+images/Metamorph.pdf

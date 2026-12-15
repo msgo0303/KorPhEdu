@@ -1,7 +1,7 @@
 {
   "//": "연결 페이지: Menu_1.html",
   "nav": {
-    "logoSrc": "images/logo_w.png",
+    "logoSrc": "images/logo_w.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "brand": "한국자기이해교육원",
     "menu": [
@@ -29,13 +29,13 @@
     "contactBtn": "문의하기"
   },
   "hero": {
-    "bgImg": "images/menu1/menu_1_0.jpg",
+    "bgImg": "images/menu1/menu_1_0.webp",
     "bgAlt": "Academic Background",
     "title": "한국자기이해교육원",
     "subtitle": "기관소개"
   },
   "brandSection": {
-    "logoSrc": "images/logo_w.png",
+    "logoSrc": "images/logo_w.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "title": "한국자기이해교육원",
     "sub": "KSUI",
@@ -73,7 +73,7 @@
     "title": "KSUI 경쟁력",
     "items": [
       {
-        "img": "images/menu1/menu_1_1.jpg",
+        "img": "images/menu1/menu_1_1.webp",
         "imgAlt": "Academic Research",
         "num": "01.",
         "title": "공인된 학술적 신뢰도",
@@ -81,7 +81,7 @@
         "align": "left"
       },
       {
-        "img": "images/menu1/menu_1_2.jpg",
+        "img": "images/menu1/menu_1_2.webp",
         "imgAlt": "Corporate Workshop",
         "num": "02.",
         "title": "확실한 비즈니스 유틸리티",
@@ -89,7 +89,7 @@
         "align": "right"
       },
       {
-        "img": "images/menu1/menu_1_3.jpg",
+        "img": "images/menu1/menu_1_3.webp",
         "imgAlt": "Data Analytics",
         "num": "03.",
         "title": "자체 빅데이터 분석 솔루션",
@@ -134,7 +134,7 @@
     }
   },
   "footer": {
-    "logoSrc": "images/logo_w.png",
+    "logoSrc": "images/logo_w.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "brandName": "한국자기이해교육원",
     "desc": "과학적 성향 검사를 통한 자기 정체성 확립, 전문가 양성 및 공공 교육의 표준을 제시합니다.",

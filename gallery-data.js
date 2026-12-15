@@ -117,7 +117,7 @@ window.GALLERY_DATA = [
     "cohort": "강의 세션",
     "date": "2026. 09. 14",
     "desc": "2025 트랜드 프리뷰 관련 현장 기록 및 교육 수련 장면입니다.",
-    "src": "images/gallery/lecture/2025 트랜드 프리뷰_8.JPG"
+    "src": "images/gallery/lecture/2025 트랜드 프리뷰_8.webp"
   },
   {
     "id": "lecture-11",
@@ -129,7 +129,7 @@ window.GALLERY_DATA = [
     "cohort": "강의 세션",
     "date": "2026. 09. 14",
     "desc": "2025 트랜드 프리뷰 관련 현장 기록 및 교육 수련 장면입니다.",
-    "src": "images/gallery/lecture/2025 트랜드 프리뷰_13.jpg"
+    "src": "images/gallery/lecture/2025 트랜드 프리뷰_13.webp"
   },
   {
     "id": "lecture-12",
@@ -141,7 +141,7 @@ window.GALLERY_DATA = [
     "cohort": "강의 세션",
     "date": "2026. 09. 14",
     "desc": "2025 트랜드 프리뷰 관련 현장 기록 및 교육 수련 장면입니다.",
-    "src": "images/gallery/lecture/2025 트랜드 프리뷰_14.jpg"
+    "src": "images/gallery/lecture/2025 트랜드 프리뷰_14.webp"
   },
   {
     "id": "lecture-13",
@@ -429,7 +429,7 @@ window.GALLERY_DATA = [
     "cohort": "행사 세션",
     "date": "2026. 09. 14",
     "desc": "2025 세미나 관련 현장 기록 및 교육 수련 장면입니다.",
-    "src": "images/gallery/event/2025 세미나_5.jpg"
+    "src": "images/gallery/event/2025 세미나_5.webp"
   },
   {
     "id": "event-8",

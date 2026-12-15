@@ -1,12 +1,12 @@
 {
   "intro": {
-    "logoSrc": "images/logo.png",
+    "logoSrc": "images/logo.webp",
     "logoAlt": "KSUI 로고",
     "text": "KSUI",
     "subText": "KOREA SELF-UNDERSTANDING INSTITUTE"
   },
   "nav": {
-    "logoSrc": "images/logo_w.png",
+    "logoSrc": "images/logo_w.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "brand": "한국자기이해교육원",
     "menu": [
@@ -34,7 +34,7 @@
     "contactBtn": "문의하기"
   },
   "hero": {
-    "bgImg": "images/hero_0.png",
+    "bgImg": "images/hero_0.webp",
     "badge": "PUBLIC EDUCATION HUB",
     "title": "한국자기이해교육원",
     "subtitle": "과학적 성향 검사를 통한 자기 정체성 확립,<br class=\"hidden md:block\">전문가 양성 및 공공 교육의 표준을 제시합니다.",
@@ -94,15 +94,15 @@
     ],
     "images": [
       {
-        "src": "images/hero_1.jpg",
+        "src": "images/hero_1.webp",
         "alt": "Academic Research"
       },
       {
-        "src": "images/hero_2.jpg",
+        "src": "images/hero_2.webp",
         "alt": "Corporate Training"
       },
       {
-        "src": "images/hero_3.jpg",
+        "src": "images/hero_3.webp",
         "alt": "Workshop"
       }
     ]
@@ -114,7 +114,7 @@
       {
         "id": "tab1",
         "tabTitle": "기관 맞춤형 단체 교육",
-        "img": "images/hero_4.jpg",
+        "img": "images/hero_4.webp",
         "imgAlt": "B2B Education",
         "badge": "B2B / B2G",
         "badgeIcon": "building",
@@ -131,7 +131,7 @@
       {
         "id": "tab2",
         "tabTitle": "민간 자격증 및 강사 과정",
-        "img": "images/hero_5.png",
+        "img": "images/hero_5.webp",
         "imgAlt": "Certification",
         "badge": "B2C → B2B",
         "badgeIcon": "award",
@@ -148,7 +148,7 @@
       {
         "id": "tab3",
         "tabTitle": "검사지 및 교구재",
-        "img": "images/hero_6.jpg",
+        "img": "images/hero_6.webp",
         "imgAlt": "Tools and Assessments",
         "badge": "Scalable Product",
         "badgeIcon": "package",
@@ -214,7 +214,7 @@
     ]
   },
   "footer": {
-    "logoSrc": "images/logo_w.png",
+    "logoSrc": "images/logo_w.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "brandName": "한국자기이해교육원",
     "desc": "과학적 성향 검사를 통한 자기 정체성 확립, 전문가 양성 및 공공 교육의 표준을 제시합니다.",

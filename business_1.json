@@ -1,7 +1,7 @@
 {
   "//": "연결 페이지: Menu_2_1.html",
   "nav": {
-    "logoSrc": "images/logo.png",
+    "logoSrc": "images/logo.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "brand": "한국자기이해교육원",
     "menu": [
@@ -43,21 +43,21 @@
       "num": "01",
       "title": "대기업 및 중소기업 HR 워크숍",
       "desc": "조직 내 소통 벽을 허물고 갈등을 관리하기 위한 임직원 성향 기반 커뮤니케이션 설계 솔루션입니다.",
-      "img": "images/menu2_1/menu_2_1_1.jpg",
+      "img": "images/menu2_1/menu_2_1_1.webp",
       "imgAlt": "Corporate Seminar"
     },
     {
       "num": "02",
       "title": "대학교 취업지원센터 진로 캠프",
       "desc": "사회 진출을 앞둔 대학생 및 청년들이 객관적인 자기 정체성을 확립하고 최적의 직무 적성을 탐색하는 과정입니다.",
-      "img": "images/menu2_1/menu_2_1_2.jpg",
+      "img": "images/menu2_1/menu_2_1_2.webp",
       "imgAlt": "University Lecture"
     },
     {
       "num": "03",
       "title": "공공기관 및 지자체 역량강화",
       "desc": "공익적 가치를 다루는 공공 조직원의 스트레스 리커버리 및 기질 분석 맞춤형 융합 워크숍 프로그램입니다.",
-      "img": "images/menu2_1/menu_2_1_3.jpg",
+      "img": "images/menu2_1/menu_2_1_3.webp",
       "imgAlt": "Public Institution Meeting"
     }
   ],
@@ -123,7 +123,7 @@
     ]
   },
   "footer": {
-    "logoSrc": "images/logo_w.png",
+    "logoSrc": "images/logo_w.webp",
     "logoAlt": "한국자기이해교육원 로고",
     "brandName": "한국자기이해교육원",
     "representative": "김대표",
